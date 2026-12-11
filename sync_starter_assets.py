@@ -33,10 +33,16 @@ conn = sqlite3.connect(str(DB_PATH))
 rows = conn.execute("SELECT id, metadata FROM assets").fetchall()
 conn.close()
 
-by_title = {}
+by_title: dict[str, tuple[str, dict]] = {}
 for aid, raw in rows:
     meta = json.loads(raw)
-    by_title[meta.get("title")] = (aid, meta)
+    title = meta.get("title")
+    if not title:
+        continue
+    area = int(meta.get("width", 0)) * int(meta.get("height", 0))
+    prev = by_title.get(title)
+    if prev is None or area > int(prev[1].get("width", 0)) * int(prev[1].get("height", 0)):
+        by_title[title] = (aid, meta)
 
 manifest = {}
 for slug, (title, tag, loop_flag) in WANTED.items():
@@ -58,17 +64,21 @@ for slug, (title, tag, loop_flag) in WANTED.items():
 
     # Individual lossless frames expected by Assets/Editor/CelgridImporter.cs
     frames = expand_asset_frames(meta)
+    for old_png in frames_dir.glob("*.png"):
+        old_png.unlink()
     for i, frame_grid in enumerate(frames):
         (frames_dir / f"{tag}_{i:03}.png").write_bytes(
             sf.encode_png(frame_grid, meta["palette"], "transparent")
         )
 
+    px, py = info["frames"][0]["pivot"]
     # Unity CelgridImporter.cs manifest schema: {"spritesheet": {"frames": [...], "tag": ..., "loop": ...}}
     sprite_json = {
         "id": aid,
         "title": title,
         "width": meta["width"],
         "height": meta["height"],
+        "pivot": [px, py],
         "spritesheet": info,
     }
     (pack_dir / "sprite.json").write_text(json.dumps(sprite_json, indent=2) + "\n", encoding="utf-8")
@@ -82,6 +92,7 @@ for slug, (title, tag, loop_flag) in WANTED.items():
         "frames": len(frames),
         "fps": round(info["fps"], 2),
         "colors": len(meta["palette"]) - 1,
+        "pivot": [px, py],
     }
 
 (OUT_ROOT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

@@ -3,14 +3,14 @@ using UnityEngine;
 namespace Celgrid.Cryptbound
 {
     /// <summary>
-    /// Crisp 2D pixel platformer controller for Celgrid Cryptbound sprites (24 Pixels Per Unit).
+    /// Crisp 2D pixel platformer controller for Celgrid Cryptbound sprites (64 Pixels Per Unit).
     /// Bind Animator clips imported via Assets/Editor/CelgridImporter.cs: walk, jump, attack.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(SpriteRenderer))]
     public class CryptboundPlayer2D : MonoBehaviour
     {
-        [Header("Movement (24 PPU units/sec)")]
+        [Header("Movement (64 PPU units/sec)")]
         public float moveSpeed = 3.2f;
         public float jumpForce = 7.8f;
         public float attackDuration = 0.45f;
