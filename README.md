@@ -26,6 +26,9 @@ A clean, zero-mixel **Unity 2D (2022.3 LTS / Unity 6)** starter kit wired direct
 - `CelgridImporter.cs` guarantees `FilterMode.Point`, zero texture compression artifacts, and exact frame durations from `sprite.json`.
 - Includes `.mcp.json`, `CLAUDE.md`, and `.cursor/rules/celgrid-pixel-art.mdc` so AI coding agents preserve grid and palette rules automatically.
 
+## Bring Your Own Sprites
+Have a sprite sheet from somewhere else? The free [Sprite Sheet Cutter](https://celgrid.ai/tools/sprite-sheet-cutter) splits it into frames in your browser and saves a sheet that is already cut, plus one animation clip per row, for Unity (tested in Unity 6). No sign-in, and your sheet is not uploaded.
+
 ## Free Browser Pixel Editor
 Edit any sprite in this repo for free (no signup, 0 credits, free Unity `.zip` packs) at https://celgrid.ai/studio.
 
