@@ -1,6 +1,6 @@
 # Cryptbound Unity 2D Starter - Agent Instructions
 
-This Unity 2D starter uses **Celgrid MCP (`https://celgrid.ai/mcp` / `npx -y celgrid-mcp`)** for all pixel art sprites and frame-by-frame animations.
+This Unity 2D starter uses **Celgrid MCP (`https://celgrid.ai/mcp` / `npx -y github:kallehiitola/celgrid-mcp`)** for all pixel art sprites and frame-by-frame animations.
 
 ## Art & Engine Rules
 - Palette lock: `apollo` (Dungeon Apollo, 16 colors).

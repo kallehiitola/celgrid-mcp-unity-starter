@@ -16,7 +16,7 @@ A clean, zero-mixel **Unity 2D (2022.3 LTS / Unity 6)** starter kit wired direct
    ```
    Or via npm stdio bridge:
    ```bash
-   claude mcp add celgrid -e CELGRID_API_KEY=cg_live_your_key -- npx -y celgrid-mcp
+   claude mcp add celgrid -e CELGRID_API_KEY=cg_live_your_key -- npx -y github:kallehiitola/celgrid-mcp
    ```
 2. Ask your coding agent:
    > "Using Celgrid MCP, generate a 24x24 side-view Cryptbound slime boss locked to the `apollo` palette with a 6-frame attack cycle, export its Unity pack into `Assets/Sprites/Cryptbound/slime_boss/`, and wire an AI patrol script."
